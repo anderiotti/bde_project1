@@ -1,0 +1,60 @@
+Create table deporte (
+    id_deporte integer primary key,
+    nombre_deporte varchar(50) unique not null,
+    descripcion_deporte text
+);
+
+
+
+Create table puesto (
+    id_puesto integer primary key,
+    nombre_puesto varchar(100) unique not null
+);
+
+
+
+Create table equipo (
+    id_equipo integer primary key,
+    nombre_equipo varchar(100) not null,
+    ciudad_origen varchar(100),
+    fecha_primer_partido date,
+    fecha_ultimo_partido date,
+    id_deporte integer not null,
+    foreign key (id_deporte) references deporte(id_deporte),
+    unique (nombre_equipo, id_deporte)
+);
+
+
+Create table jugador (
+    id_jugador integer primary key,
+    nombre_jugador varchar(100) not null,
+    genero varchar(10),
+    fecha_nacimiento date,
+    lugar_nacimiento varchar(150),
+    fecha_pertenencia_equipo date,
+    direccion_entrenamiento varchar(255),
+    telefono_particular char(10),
+    telefono_celular char(13),
+    ciudad_entrenamiento varchar(100),
+    estado_entrenamiento varchar(100),
+    id_equipo integer not null,
+    id_puesto integer not null,
+    foreign key (id_equipo) references equipo(id_equipo),
+    foreign key (id_puesto) references puesto(id_puesto)
+);
+
+
+Create table tarjeta (
+    id_tarjeta integer primary key,
+    numero_tarjeta integer not null,
+    lugar_entrenamiento varchar(150),
+    fecha_salida_venta date,
+    fecha_venta date,
+    medio_adquisicion varchar(100),
+    descripcion_tarjeta text,
+    estado_coleccion varchar(100),
+    id_jugador integer not null,
+    id_equipo integer not null,
+    foreign key (id_jugador) references jugador(id_jugador),
+    foreign key (id_equipo) references equipo(id_equipo)
+);

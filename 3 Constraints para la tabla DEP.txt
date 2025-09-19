@@ -1,0 +1,64 @@
+-- 1. Constraints para la tabla DEPORTE
+Alter table deporte 
+add constraint chk_nombre_deporte 
+check (nombre_deporte ~ '^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$' and nombre_deporte !~ '[0-9!@#$%^&*()_+=\[{\]};:<>|./?,-]');
+
+-- 2. Constraints para la tabla PUESTO
+Alter table puesto 
+add constraint chk_nombre_puesto 
+check (nombre_puesto ~ '^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$' and nombre_puesto !~ '[0-9!@#$%^&*()_+=\[{\]};:<>|./?,-]');
+
+-- 3. Constraints para la tabla EQUIPO
+Alter table equipo 
+add constraint chk_nombre_equipo 
+check (nombre_equipo ~ '^[A-Za-zÁÉÍÓÚáéíóúÑñ0-9\s]+$' and nombre_equipo !~ '[!@#$%^&*()_+=\[{\]};:<>|./?,-]');
+
+Alter table equipo 
+add constraint chk_ciudad_origen 
+check (ciudad_origen ~ '^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$' and ciudad_origen !~ '[0-9!@#$%^&*()_+=\[{\]};:<>|./?,-]');
+
+Alter table equipo 
+add constraint chk_fechas_equipo 
+check (fecha_primer_partido is not null and fecha_ultimo_partido is not null and fecha_ultimo_partido >= fecha_primer_partido);
+
+-- 4. Constraints para la tabla JUGADOR
+Alter table jugador 
+add constraint chk_nombre_jugador 
+check (nombre_jugador ~ '^[A-Za-zÁÉÍÓÚáéíóúÑñ\s.]+$' and nombre_jugador !~ '[0-9!@#$%^&*()_+=\[{\]};:<>|/?,-]');
+
+Alter table jugador 
+add constraint chk_genero 
+check (genero in ('Masculino', 'Femenino', 'Otro'));
+
+Alter table jugador 
+add constraint chk_lugar_nacimiento 
+check (lugar_nacimiento ~ '^[A-Za-zÁÉÍÓÚáéíóúÑñ\s,]+$' and lugar_nacimiento !~ '[!@#$%^&*()_+=\[{\]};:<>|./?]');
+
+Alter table jugador 
+add constraint chk_telefono_particular 
+check (telefono_particular is null or (telefono_particular ~ '^[0-9]+'));
+
+Alter table jugador 
+add constraint chk_telefono_celular 
+check (telefono_celular ~ '^[0-9]+');
+
+Alter table jugador 
+add constraint chk_fechas_jugador 
+check (fecha_nacimiento is not null and fecha_pertenencia_equipo is not null and fecha_pertenencia_equipo > fecha_nacimiento);
+
+-- 5. Constraints para la tabla TARJETA
+Alter table tarjeta 
+add constraint chk_numero_tarjeta 
+check (numero_tarjeta > 0);
+
+Alter table tarjeta 
+add constraint chk_fechas_tarjeta 
+check (fecha_salida_venta is not null and (fecha_venta is null or fecha_venta >= fecha_salida_venta));
+
+Alter table tarjeta 
+add constraint chk_medio_adquisicion 
+check (medio_adquisicion in ('Tienda', 'Paquete', 'Intercambio', 'Subasta', 'Regalo'));
+
+Alter table tarjeta 
+add constraint chk_estado_coleccion 	
+check (estado_coleccion in ('Nuevo', 'Casi Nuevo', 'Usado', 'Daños Visibles', 'Daño Total'));

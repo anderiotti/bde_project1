@@ -1,0 +1,45 @@
+Select
+    estado_coleccion
+from
+    tarjeta
+where
+    id_equipo = (select id_equipo from equipo where nombre_equipo = 'nombre del equipo aquí');
+
+
+
+
+
+Select
+    medio_adquisicion
+from
+    tarjeta
+where
+    id_jugador = (select id_jugador from jugador where nombre_jugador = 'nombre del jugador aquí');
+
+
+
+
+
+Select
+    d.nombre_deporte,
+    e.nombre_equipo,
+    t.fecha_salida_venta
+from
+    deporte d
+join
+    equipo e on d.id_deporte = e.id_deporte
+join
+    tarjeta t on e.id_equipo = t.id_equipo
+where
+    d.nombre_deporte = 'nombre del deporte aquí';
+
+
+
+
+
+Select
+    nombre_equipo
+from
+    equipo
+where
+    id_equipo in (select distinct id_equipo from tarjeta where estado_coleccion = 'estado de la colección aquí');

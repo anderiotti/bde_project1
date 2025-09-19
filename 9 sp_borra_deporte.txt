@@ -1,0 +1,27 @@
+-- Este procedimiento elimina un deporte de la tabla catálogo 'deporte'.
+-- Incluye una validación de seguridad para prevenir el borrado si el deporte está siendo referenciado por algún equipo en la tabla 'equipo'.
+
+Create or replace function sp_borra_deporte(p_id_deporte integer)
+returns void as $$
+begin
+    -- Comprobamos si algún equipo está usando este deporte.
+    if exists (select 1 from equipo where id_deporte = p_id_deporte) then
+        -- Si existe, detenemos la operación y lanzamos un error claro.
+        raise exception 'Error: No se puede eliminar el deporte con ID %. Está siendo utilizado por uno o más equipos.', p_id_deporte;
+    end if;
+
+    -- Si la verificación anterior pasa, procedemos a eliminar el deporte.
+    delete from deporte
+    where id_deporte = p_id_deporte;
+
+    -- La variable especial 'FOUND' nos dice si la operación DELETE encontró y eliminó una fila.
+    if not found then
+        -- Si no se encontró ninguna fila con ese ID, informamos al usuario.
+        raise notice 'Aviso: No se encontró ningún deporte con el ID % para eliminar.', p_id_deporte;
+    else
+        -- Si se eliminó correctamente, enviamos un mensaje de éxito.
+        raise notice 'Éxito: El deporte con ID % ha sido eliminado.', p_id_deporte;
+    end if;
+
+end;
+$$ language plpgsql;

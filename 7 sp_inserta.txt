@@ -1,0 +1,14 @@
+Create or replace function sp_inserta_deporte(
+    p_nombre_deporte varchar(50),
+    p_descripcion_deporte text
+)
+returns void as $$
+begin
+    -- Procede a insertar los valores recibidos como parámetros en la tabla 'deporte'
+    insert into deporte (nombre_deporte, descripcion_deporte)
+    values (p_nombre_deporte, p_descripcion_deporte);
+
+    -- Imprime un mensaje de confirmación en la consola del cliente
+    raise notice 'Deporte "%" insertado correctamente.', p_nombre_deporte;
+end;
+$$ language plpgsql;

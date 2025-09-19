@@ -1,0 +1,50 @@
+Insert into deporte (id_deporte, nombre_deporte, descripcion_deporte) values
+(1, 'Fútbol', 'Deporte de equipo jugado entre dos conjuntos de once jugadores cada uno.'),
+(2, 'Baloncesto', 'Deporte en el cual dos equipos de cinco jugadores cada uno, intentan anotar puntos.'),
+(3, 'Fútbol Americano', 'Deporte de contacto en el que dos equipos de jugadores se enfrentan.'),
+(4, 'Béisbol', 'Deporte de equipo jugado entre dos conjuntos de nueve jugadores cada uno.');
+
+
+Insert into puesto (id_puesto, nombre_puesto) VALUES
+(1, 'Delantero'),(2, 'Portero'),(3, 'Defensa Central'),(4, 'Alero'),(5, 'Base'),(6, 'Quarterback'),(7, 'Tight End'),(8, 'Pitcher'),(9, 'Shortstop'),(10, 'Jardinero Central');
+
+
+Insert into equipo (id_equipo, nombre_equipo, ciudad_origen, fecha_primer_partido, fecha_ultimo_partido, id_deporte) values
+(1, 'Inter Miami CF', 'Miami', '2020-03-01', '2025-08-20', 1),
+(2, 'AlNassr FC', 'Riad', '1955-10-01', '2025-08-22', 1),
+(3, 'Real Madrid', 'Madrid', '1902-03-06', '2025-08-23', 1),
+(4, 'Manchester City', 'Mánchester', '1880-11-23', '2025-08-24', 1),
+(5, 'Los Angeles Lakers', 'Los Ángeles', '1947-01-01', '2025-04-15', 2),
+(6, 'Golden State Warriors', 'San Francisco', '1946-01-01', '2025-04-16', 2),
+(7, 'Kansas City Chiefs', 'Kansas City', '1960-01-01', '2025-02-10', 3),
+(8, 'Los Angeles Dodgers', 'Los Ángeles', '1883-01-01', '2025-09-28', 4),
+(9, 'New York Yankees', 'Nueva York', '1901-01-01', '2025-09-27', 4);
+
+
+Insert into jugador (id_jugador, nombre_jugador, genero, fecha_nacimiento, lugar_nacimiento, fecha_pertenencia_equipo, direccion_entrenamiento, telefono_particular, telefono_celular, ciudad_entrenamiento, estado_entrenamiento, id_equipo, id_puesto) values
+(1, 'Lionel Messi', 'Masculino', '1987-06-24', 'Rosario, Argentina', '2023-07-15', '1350 NW 55th St', 5550101, 5550201, 'Fort Lauderdale', 'Florida', 1, 1),
+(2, 'Cristiano Ronaldo', 'Masculino', '1985-02-05', 'Funchal, Portugal', '2023-01-01', 'Prince Abdullah AlFaisal Stadium', 5550102, 5550202, 'Yeda', 'La Meca', 2, 1),
+(3, 'Kylian Mbappé', 'Masculino', '1998-12-20', 'París, Francia', '2024-06-03', 'Av. de Concha Espina, 1', 5550103, 5550203, 'Madrid', 'Comunidad de Madrid', 3, 1),
+(4, 'Erling Haaland', 'Masculino', '2000-07-21', 'Leeds, Inglaterra', '2022-07-01', 'Etihad Campus', 5550104, 5550204, 'Mánchester', 'Gran Mánchester', 4, 1),
+(5, 'LeBron James', 'Masculino', '1984-12-30', 'Akron, Ohio', '2018-07-09', '2275 E Mariposa Ave', 5550105, 5550205, 'El Segundo', 'California', 5, 4),
+(6, 'Stephen Curry', 'Masculino', '1988-03-14', 'Akron, Ohio', '2009-06-25', '1 Warriors Way', 5550106, 5550206, 'San Francisco', 'California', 6, 5),
+(7, 'Patrick Mahomes', 'Masculino', '1995-09-17', 'Tyler, Texas', '2017-04-27', '1 Arrowhead Dr', 5550107, 5550207, 'Kansas City', 'Misuri', 7, 6),
+(8, 'Travis Kelce', 'Masculino', '1989-10-05', 'Westlake, Ohio', '2013-04-26', '1 Arrowhead Dr', 5550108, 5550208, 'Kansas City', 'Misuri', 7, 7),
+(9, 'Shohei Ohtani', 'Masculino', '1994-07-05', 'Oshu, Japón', '2023-12-09', '1000 Vin Scully Ave', 5550109, 5550209, 'Los Ángeles', 'California', 8, 8),
+(10, 'Aaron Judge', 'Masculino', '1992-04-26', 'Linden, California', '2013-06-13', '1 E 161st St', 5550110, 5550210, 'Bronx', 'Nueva York', 9, 10);
+
+
+Insert into tarjeta (id_tarjeta, numero_tarjeta, lugar_entrenamiento, fecha_salida_venta, fecha_venta, medio_adquisicion, descripcion_tarjeta, estado_coleccion, id_jugador, id_equipo) values
+(3,101,'Miami Training Facility','2024-08-01','2024-08-15','Tienda','Lionel Messi - Debut con Inter Miami','Nuevo',1,1),
+(5,102,'DRV PNK Stadium','2025-01-10','2025-02-20','Paquete','Lionel Messi - Campeón Leagues Cup','Casi Nuevo',1,1),
+(6,201,'KSU Stadium','2024-09-01','2024-09-05','Intercambio','Cristiano Ronaldo - Goleador Liga Saudí','Daños Visibles',2,2),
+(8,301,'Ciudad Real Madrid','2025-09-15',NULL,'Paquete','Kylian Mbappé - Presentación Real Madrid','Nuevo',3,3),
+(11,401,'Etihad Campus','2024-11-20','2024-12-01','Tienda','Erling Haaland - Bota de Oro','Nuevo',4,4),
+(13,501,'UCLA Health Training Center','2023-10-01','2024-01-10','Tienda','LeBron James - All-Star 2023','Usado',5,5),
+(15,502,'Crypto.com Arena','2025-03-01','2025-03-15','Paquete','LeBron James - Máximo Anotador Histórico','Casi Nuevo',5,5),
+(19,601,'Chase Center','2024-12-01',NULL,'Paquete','Stephen Curry - Record de Triples','Nuevo',6,6),
+(21,701,'Arrowhead Stadium','2025-04-01','2025-05-10','Intercambio','Patrick Mahomes - Super Bowl MVP','Nuevo',7,7),
+(31,801,'Arrowhead Stadium','2025-04-01','2025-05-12','Tienda','Travis Kelce - Touchdown Celebration','Casi Nuevo',8,7),
+(33,901,'Dodger Stadium','2025-05-20','2025-06-01','Tienda','Shohei Ohtani - Debut con Dodgers','Daño Total',9,8),
+(46,1001,'Yankee Stadium','2024-07-30','2024-08-15','Paquete','Aaron Judge - Home Run Record','Usado',10,9),
+(60,103,'Argentina Training Ground','2023-01-01','2023-02-14','Intercambio','Lionel Messi - Campeón del Mundo 2022','Casi Nuevo',1,1);

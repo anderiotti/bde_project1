@@ -1,0 +1,25 @@
+-- DADO QUE CON MI PROCEDIMIENTO DE PROYECCIONES (pi) y SELECTS (sigma) EVITA USAR JOINS
+-- ESTA PARTE DE INDICES ES BASTANTE CORTA, SIN EMBARGO, EN UNA BASE DE DATOS REAL MUCHOS
+-- USUARIOS DEL MISMO EQUIPO DE TRABAJO QUE INGRESEN A LA BASE DE DATOS, POR LO GENERAL
+-- TRABAJAN RECLUTANDO A TODAS LAS TABLAS USANDO JOINS. POR ESO Y POR EVITAR LA TRIVIALIDAD
+-- DEL EJERCICIO, SE ADJUNTAN INDICES QUE SIRVEN PARA LAS QUERYS EN SU FORMATO POR JOINS.
+
+-- Para la consulta i: Buscar un equipo por su nombre.
+Create index idx_equipo_nombre on equipo(nombre_equipo);
+
+-- Para la consulta ii: Buscar un jugador por su nombre.
+Create index idx_jugador_nombre on jugador(nombre_jugador);
+
+-- Para la consulta iv: Buscar tarjetas por su estado de colección.
+Create index idx_tarjeta_estado on tarjeta(estado_coleccion);
+
+-- ÍNDICES PARA LLAVES FORANEOS (aceleran las uniones entre tablas) ---
+
+-- Optimiza la unión entre Equipo y Deporte (consulta iii).
+Create index idx_equipo_id_deporte on equipo(id_deporte);
+ 
+-- Optimiza la unión entre Tarjeta y Jugador (consulta ii).
+Create index idx_tarjeta_id_jugador on tarjeta(id_jugador);
+
+-- Optimiza la unión entre Tarjeta y Equipo (consultas i, iii, iv).
+Create index idx_tarjeta_id_equipo on tarjeta(id_equipo);

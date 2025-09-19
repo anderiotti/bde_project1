@@ -1,0 +1,73 @@
+-- Este procedimiento acepta una opción (del 1 al 5) y los parámetros necesarios.
+-- Devuelve un tipo genérico 'record', por lo que debemos definir las columnas al llamarlo.
+
+create or replace function sp_consultas(
+    opcion int,
+    p_nombre_equipo varchar default null,
+    p_nombre_jugador varchar default null,
+    p_nombre_deporte varchar default null,
+    p_estado_coleccion varchar default null,
+    p_nombre_puesto varchar default null
+)
+returns setof record as $$
+begin
+    -- Ejecuta una consulta diferente según la opción elegida
+    if opcion = 1 then
+        return query
+        select t.estado_coleccion
+        from tarjeta t
+        where t.id_equipo = (select e.id_equipo from equipo e where e.nombre_equipo = p_nombre_equipo);
+
+    elsif opcion = 2 then
+        return query
+        select t.medio_adquisicion
+        from tarjeta t
+        where t.id_jugador = (select j.id_jugador from jugador j where j.nombre_jugador = p_nombre_jugador);
+
+    elsif opcion = 3 then
+        return query
+        select d.nombre_deporte, e.nombre_equipo, t.fecha_salida_venta
+        from deporte d
+        join equipo e on d.id_deporte = e.id_deporte
+        join tarjeta t on e.id_equipo = t.id_equipo
+        where d.nombre_deporte = p_nombre_deporte;
+
+    elsif opcion = 4 then
+        return query
+        select e.nombre_equipo
+        from equipo e
+        where e.id_equipo in (select distinct t.id_equipo from tarjeta t where t.estado_coleccion = p_estado_coleccion);
+        
+    elsif opcion = 5 then
+        return query
+        select j.nombre_jugador, p.nombre_puesto
+        from jugador j
+        join equipo e on j.id_equipo = e.id_equipo
+        join puesto p on j.id_puesto = p.id_puesto
+        where e.nombre_equipo = p_nombre_equipo and p.nombre_puesto = p_nombre_puesto;
+        
+    end if;
+end;
+$$ language plpgsql;
+
+
+
+-- Para cada llamada, especificamos la opción y los parámetros necesarios,
+-- y definimos la estructura de la tabla que esperamos recibir con AS (...).
+
+\echo '--- Exportando Consulta 1: Estado de tarjetas para Inter Miami CF ---'
+\copy (select * from sp_consultas(1, p_nombre_equipo := 'Inter Miami CF') as (estado_coleccion varchar)) to 'reporte_1.txt' with csv header;
+
+\echo '--- Exportando Consulta 2: Medio de adquisición para Lionel Messi ---'
+\copy (select * from sp_consultas(2, p_nombre_jugador := 'Lionel Messi') as (medio_adquisicion varchar)) to 'reporte_2.txt' with csv header;
+
+\echo '--- Exportando Consulta 3: Equipos de Fútbol con tarjetas ---'
+\copy (select * from sp_consultas(3, p_nombre_deporte := 'Fútbol') as (nombre_deporte varchar, nombre_equipo varchar, fecha_salida_venta date)) to 'reporte_3.txt' with csv header;
+
+\echo '--- Exportando Consulta 4: Equipos con tarjetas en estado Casi Nuevo ---'
+\copy (select * from sp_consultas(4, p_estado_coleccion := 'Casi Nuevo') as (nombre_equipo varchar)) to 'reporte_4.txt' with csv header;
+
+\echo '--- Exportando Consulta 5: Quarterbacks de los Kansas City Chiefs ---'
+\copy (select * from sp_consultas(5, p_nombre_equipo := 'Kansas City Chiefs', p_nombre_puesto := 'Quarterback') as (nombre_jugador varchar, nombre_puesto varchar)) to 'reporte_5.txt' with csv header;
+
+\echo '--- Proceso completado. Los 5 reportes han sido guardados en el directorio actual. ---'
